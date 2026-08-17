@@ -402,6 +402,10 @@
     background:var(--green-deep);color:white;
     padding:50px 5% 30px;
   }
+  footer .nav-logo img{
+    height: 50px;
+    width: 50px;
+  }
   .footer-grid{
     display:grid;grid-template-columns:2fr 1fr 1fr;
     gap:40px;margin-bottom:40px;
@@ -988,7 +992,7 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <div class="nav-logo"><span>☙</span> DastarKhuwan</div>
+      <div class="nav-logo"><img src="images/logo_2.jpeg"/> DastarKhuwan</div>
       <p>Serving authentic Pakistani cuisine with love and tradition since 2008. Every meal is crafted to bring families together around the DastarKhuwan.</p>
     </div>
     <div class="footer-col">
@@ -1231,15 +1235,15 @@ function confirmOrder(){
 
   // Disable confirm button to prevent double-click
   const btn = document.getElementById('confirmBtn');
-  btn.disabled    = true;
+  btn.disabled  = true;
   btn.textContent = '⏳  Sending...';
 
-  // ── EmailJS send ─────────────────────────────────────
-  // NOTE: to_email is set inside the EmailJS template on emailjs.com
-  // Do NOT pass it here — EmailJS ignores it and it causes errors
+  // ── EmailJS send ──────────────────────────────────────
+  // Replace the three YOUR_* values with your real EmailJS IDs
+  // (see the setup guide below the code)
   emailjs.send(
-    'service_5sskleb',
-    'template_4ip9t1b',
+    'service_5sskleb',    // ← paste your EmailJS Service ID here
+    'template_4ip9t1b',   // ← paste your EmailJS Template ID here
     {
       order_id   : d.orderId,
       order_time : d.timeStr,
@@ -1250,12 +1254,11 @@ function confirmOrder(){
       category   : d.category,
       payment    : d.payment,
       timing     : d.timing,
-      notes      : d.notes
-      // ✅ to_email REMOVED — set recipient inside EmailJS dashboard template
+      notes      : d.notes,
+      to_email   : 'umairmajeed719@gmail.com'
     }
-  ).then(function(response){
-    // ── Success ────────────────────────────────────────
-    console.log('EmailJS success:', response.status, response.text);
+  ).then(function(){
+    // ── Success ──────────────────────────────────────────
     document.getElementById('orderModal').style.display = 'none';
     document.body.style.overflow = '';
     document.getElementById('orderForm').style.display  = 'none';
@@ -1269,13 +1272,11 @@ function confirmOrder(){
     showToast('✅ Order confirmed & sent!');
 
   }, function(err){
-    // ── Error — shows exact error so you know what went wrong ──
+    // ── Error ─────────────────────────────────────────────
     btn.disabled    = false;
     btn.textContent = '✅  Confirm & Send Order';
-    // Show the real error code so we can diagnose it
-    const errMsg = err && err.text ? err.text : JSON.stringify(err);
-    alert('Email Error: ' + errMsg + '\n\nPlease call us: +92 332 4148892');
-    console.error('EmailJS full error:', err);
+    alert('Could not send order right now. Please call us directly:\n+92 332 4148892');
+    console.error('EmailJS error:', err);
   });
 }
 
@@ -1297,5 +1298,172 @@ window.addEventListener('scroll',()=>{
   // EmailJS SDK loaded in <head> — safe to init here
   emailjs.init('jpZp99LN8sIS4zoU5');
 </script>
+
+<!-- ══════════════════════════════════════════════════════
+     WHATSAPP FLOATING BUTTON
+════════════════════════════════════════════════════════ -->
+<style>
+  /* ── Button wrapper ──────────────────────────────────── */
+  .wa-float{
+    position:fixed;
+    bottom:30px;
+    left:30px;
+    z-index:9998;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  /* ── Tooltip bubble (appears on hover) ──────────────── */
+  .wa-tooltip{
+    background:white;
+    border-radius:12px;
+    padding:12px 16px;
+    box-shadow:0 4px 24px rgba(0,0,0,0.15);
+    border:1px solid #E8E8E8;
+    max-width:220px;
+    opacity:0;
+    transform:translateY(8px) scale(0.95);
+    transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events:none;
+    position:relative;
+  }
+  /* little arrow at bottom of tooltip */
+  .wa-tooltip::after{
+    content:'';
+    position:absolute;
+    bottom:-7px;
+    left:20px;
+    width:14px;height:14px;
+    background:white;
+    border-right:1px solid #E8E8E8;
+    border-bottom:1px solid #E8E8E8;
+    transform:rotate(45deg);
+  }
+  .wa-tooltip-name{
+    font-size:0.8rem;
+    font-weight:700;
+    color:#0D1F13;
+    margin-bottom:3px;
+  }
+  .wa-tooltip-msg{
+    font-size:0.78rem;
+    color:#6B8C72;
+    line-height:1.5;
+  }
+  .wa-tooltip-time{
+    font-size:0.7rem;
+    color:#aaa;
+    margin-top:6px;
+  }
+
+  /* ── Main green button ───────────────────────────────── */
+  .wa-btn{
+    width:58px;height:58px;
+    border-radius:50%;
+    background:#25D366;
+    color:white;
+    display:flex;align-items:center;justify-content:center;
+    text-decoration:none;
+    box-shadow:0 4px 20px rgba(37,211,102,0.45);
+    transition:transform 0.2s, box-shadow 0.2s;
+    position:relative;
+    flex-shrink:0;
+  }
+  .wa-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 8px 32px rgba(37,211,102,0.55);
+  }
+
+  /* ── WhatsApp SVG icon ───────────────────────────────── */
+  .wa-btn svg{
+    width:30px;height:30px;
+    fill:white;
+  }
+
+  /* ── Unread badge ────────────────────────────────────── */
+  .wa-badge{
+    position:absolute;
+    top:-4px;right:-4px;
+    background:#FF3B30;
+    color:white;
+    width:20px;height:20px;
+    border-radius:50%;
+    font-size:0.65rem;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    border:2px solid white;
+    animation:badgePop 0.4s cubic-bezier(0.34,1.56,0.64,1) 1.5s both;
+  }
+  @keyframes badgePop{
+    from{transform:scale(0);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+  }
+
+  /* ── Pulse ring animation ────────────────────────────── */
+  .wa-pulse{
+    position:absolute;
+    inset:-6px;
+    border-radius:50%;
+    border:3px solid rgba(37,211,102,0.5);
+    animation:waPulse 2s ease-out infinite;
+  }
+  .wa-pulse-2{
+    animation-delay:0.6s;
+  }
+  @keyframes waPulse{
+    0%  {transform:scale(1);  opacity:0.8;}
+    100%{transform:scale(1.7);opacity:0;}
+  }
+
+  /* ── Show tooltip when hovering the wrapper ─────────── */
+  .wa-float:hover .wa-tooltip{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+  }
+
+  /* ── Mobile adjustments ──────────────────────────────── */
+  @media(max-width:600px){
+    .wa-float{bottom:20px;left:16px;}
+    .wa-btn{width:52px;height:52px;}
+    .wa-btn svg{width:26px;height:26px;}
+  }
+</style>
+
+<div class="wa-float">
+
+  <!-- Tooltip — shows restaurant message preview on hover -->
+  <div class="wa-tooltip">
+    <div class="wa-tooltip-name">🍽️ DastarKhuwan</div>
+    <div class="wa-tooltip-msg">
+      Assalam o Alaikum! 👋<br/>
+      Chat with us to place your order or ask anything.
+    </div>
+    <div class="wa-tooltip-time">Typically replies within minutes</div>
+  </div>
+
+  <!-- Main WhatsApp button -->
+  <a class="wa-btn"
+     href="https://wa.me/923324148892?text=Assalam%20o%20Alaikum!%20%F0%9F%91%8B%20I%20want%20to%20place%20an%20order%20from%20DastarKhuwan.%20Please%20share%20the%20menu%20or%20confirm%20my%20order."
+     target="_blank"
+     rel="noopener"
+     aria-label="Chat with DastarKhuwan on WhatsApp">
+
+    <!-- Pulse rings -->
+    <div class="wa-pulse"></div>
+    <div class="wa-pulse wa-pulse-2"></div>
+
+    <!-- Unread badge -->
+    <div class="wa-badge">1</div>
+
+    <!-- WhatsApp SVG icon — crisp at all sizes, no external dependency -->
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16.002 2.667C8.637 2.667 2.667 8.637 2.667 16c0 2.347.636 4.608 1.84 6.584L2.667 29.333l6.944-1.816A13.29 13.29 0 0 0 16.002 29.333C23.363 29.333 29.333 23.363 29.333 16S23.363 2.667 16.002 2.667zm0 24.267a11 11 0 0 1-5.613-1.539l-.403-.239-4.122 1.077 1.102-4.013-.262-.42A10.97 10.97 0 0 1 5.001 16c0-6.068 4.935-11 11.001-11S27.001 9.932 27.001 16s-4.931 10.934-10.999 10.934zm6.03-8.207c-.33-.165-1.952-.963-2.255-1.073-.303-.11-.524-.165-.744.165-.22.33-.854 1.073-1.047 1.293-.193.22-.385.248-.715.083-.33-.165-1.393-.513-2.654-1.636-.98-.874-1.643-1.953-1.835-2.283-.193-.33-.021-.508.145-.672.149-.148.33-.385.495-.578.165-.193.22-.33.33-.55.11-.22.055-.413-.028-.578-.083-.165-.744-1.793-1.019-2.454-.268-.645-.54-.557-.744-.567l-.634-.011c-.22 0-.578.083-.881.413-.303.33-1.156 1.128-1.156 2.752s1.184 3.193 1.348 3.413c.165.22 2.33 3.56 5.648 4.994.79.341 1.406.545 1.886.698.793.253 1.515.217 2.085.132.636-.095 1.952-.797 2.228-1.567.275-.77.275-1.43.193-1.567-.082-.138-.303-.22-.633-.385z"/>
+    </svg>
+  </a>
+
+</div>
 </body>
 </html>
