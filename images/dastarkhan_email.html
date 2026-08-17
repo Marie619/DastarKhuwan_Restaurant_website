@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DastarKhuwan — Authentic Pakistani Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  /* ── TOKENS ─────────────────────────────────────────── */
+  :root{
+    --green-deep:   #0A4A2A;
+    --green-mid:    #1A6B3A;
+    --green-bright: #2D8A50;
+    --green-light:  #E8F5EE;
+    --green-pale:   #F2FAF5;
+    --gold:         #C8973A;
+    --gold-light:   #F5E6C8;
+    --white:        #FFFFFF;
+    --off-white:    #FAFDF8;
+    --text-dark:    #0D1F13;
+    --text-mid:     #2E4A35;
+    --text-light:   #6B8C72;
+    --border:       #C8E0CE;
+    --shadow:       0 4px 24px rgba(10,74,42,0.10);
+    --shadow-lg:    0 12px 48px rgba(10,74,42,0.15);
+    --radius:       14px;
+    --radius-sm:    8px;
+  }
+
+  /* ── RESET ──────────────────────────────────────────── */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--off-white);
+    color:var(--text-dark);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ── NAV ────────────────────────────────────────────── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:999;
+    background:rgba(10,74,42,0.97);
+    backdrop-filter:blur(12px);
+    padding:0 5%;
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+    box-shadow:0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-logo{
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem;color:var(--white);letter-spacing:0.5px;
+    display:flex;align-items:center;gap:10px;
+    
+  }
+   nav .nav-logo img {
+    height: 38px;              /* Exactly fits inside your 64px nav */
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  
+  .nav-links a:hover{color:var(--gold);}
+  .nav-order-btn{
+    background:var(--gold);color:var(--green-deep);
+    border:none;padding:9px 20px;border-radius:50px;
+    font-weight:600;font-size:0.875rem;cursor:pointer;
+    text-decoration:none;transition:all 0.2s;white-space:nowrap;
+  }
+  .nav-order-btn:hover{background:#e0a93e;transform:translateY(-1px);}
+  .nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+  .nav-hamburger span{width:24px;height:2px;background:white;border-radius:2px;transition:0.3s;}
+  .mobile-menu{
+    display:none;position:fixed;top:64px;left:0;right:0;
+    background:var(--green-deep);padding:20px 5%;z-index:998;
+    flex-direction:column;gap:4px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    color:rgba(255,255,255,0.9);text-decoration:none;
+    padding:12px 0;font-size:1rem;font-weight:500;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero{
+    min-height:100vh;
+    background:
+      linear-gradient(160deg, rgba(10,74,42,0.92) 0%, rgba(26,107,58,0.80) 60%, rgba(10,74,42,0.70) 100%),
+      url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1600&q=80') center/cover no-repeat;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:120px 5% 80px;
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;bottom:0;left:0;right:0;height:120px;
+    background:linear-gradient(to top, var(--off-white), transparent);
+  }
+  /* Signature element: floating urdu calligraphy pattern */
+  .hero-pattern{
+    position:absolute;top:10%;right:5%;opacity:0.08;
+    font-size:12rem;color:white;font-family:'Playfair Display',serif;
+    pointer-events:none;line-height:1;user-select:none;
+  }
+  .hero-content{position:relative;z-index:1;max-width:700px;}
+  .hero-eyebrow{
+    display:inline-block;
+    background:rgba(200,151,58,0.2);
+    border:1px solid rgba(200,151,58,0.5);
+    color:var(--gold);
+    padding:6px 18px;border-radius:50px;
+    font-size:0.8rem;font-weight:600;letter-spacing:1.5px;
+    text-transform:uppercase;margin-bottom:20px;
+  }
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.8rem,7vw,5rem);
+    color:var(--white);line-height:1.1;
+    margin-bottom:10px;
+  }
+  .hero h1 em{color:var(--gold);font-style:normal;}
+  .hero-tagline{
+    color:rgba(255,255,255,0.8);font-size:1.1rem;
+    margin-bottom:12px;font-weight:300;letter-spacing:0.5px;
+  }
+  .hero-urdu{
+    font-size:1.3rem;color:rgba(255,255,255,0.6);
+    margin-bottom:36px;letter-spacing:2px;
+  }
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold);color:var(--green-deep);
+    padding:14px 32px;border-radius:50px;font-weight:700;
+    text-decoration:none;font-size:1rem;
+    transition:all 0.25s;border:none;cursor:pointer;
+    box-shadow:0 4px 20px rgba(200,151,58,0.4);
+  }
+  .btn-primary:hover{background:#e0a93e;transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,151,58,0.5);}
+  .btn-outline{
+    background:transparent;color:var(--white);
+    padding:14px 32px;border-radius:50px;font-weight:600;
+    text-decoration:none;font-size:1rem;
+    border:2px solid rgba(255,255,255,0.5);
+    transition:all 0.25s;cursor:pointer;
+  }
+  .btn-outline:hover{border-color:white;background:rgba(255,255,255,0.1);}
+
+  /* ── STATS BAR ──────────────────────────────────────── */
+  .stats-bar{
+    background:var(--green-deep);color:white;
+    display:flex;justify-content:center;gap:0;flex-wrap:wrap;
+  }
+  .stat-item{
+    padding:18px 40px;text-align:center;
+    border-right:1px solid rgba(255,255,255,0.1);
+    flex:1;min-width:150px;
+  }
+  .stat-item:last-child{border-right:none;}
+  .stat-num{
+    font-family:'Playfair Display',serif;
+    font-size:1.8rem;color:var(--gold);font-weight:700;
+  }
+  .stat-label{font-size:0.75rem;color:rgba(255,255,255,0.6);margin-top:2px;letter-spacing:0.5px;}
+
+  /* ── SECTIONS ───────────────────────────────────────── */
+  section{padding:80px 5%;}
+  .section-eyebrow{
+    font-size:0.75rem;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;color:var(--green-bright);
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2rem,4vw,2.8rem);
+    color:var(--green-deep);line-height:1.2;margin-bottom:14px;
+  }
+  .section-sub{color:var(--text-light);font-size:1rem;max-width:520px;line-height:1.7;}
+
+  /* ── MENU ───────────────────────────────────────────── */
+  #menu{background:var(--off-white);}
+  .menu-header{text-align:center;margin-bottom:48px;}
+  .menu-header .section-sub{margin:0 auto;}
+
+  .menu-tabs{
+    display:flex;justify-content:center;gap:8px;
+    flex-wrap:wrap;margin-bottom:40px;
+  }
+  .tab-btn{
+    padding:10px 24px;border-radius:50px;border:2px solid var(--border);
+    background:white;color:var(--text-mid);font-weight:600;font-size:0.875rem;
+    cursor:pointer;transition:all 0.2s;
+  }
+  .tab-btn.active,.tab-btn:hover{
+    background:var(--green-deep);color:white;border-color:var(--green-deep);
+  }
+
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:20px;
+  }
+  .menu-card{
+    background:white;border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+    transition:transform 0.25s,box-shadow 0.25s;
+    display:none;
+  }
+  .menu-card.show{display:flex;flex-direction:column;}
+  .menu-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+  .menu-card-img{
+    width:100%;height:180px;object-fit:cover;
+    background:linear-gradient(135deg,var(--green-light),var(--gold-light));
+    display:flex;align-items:center;justify-content:center;
+    font-size:3rem;
+  }
+  .menu-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes the image fill the box without distortion */
+    display: block;
+  }
+  .menu-card-body{padding:18px;flex:1;display:flex;flex-direction:column;}
+  .menu-card-badge{
+    display:inline-block;font-size:0.65rem;font-weight:700;
+    letter-spacing:1px;text-transform:uppercase;
+    padding:3px 10px;border-radius:50px;margin-bottom:10px;
+    background:var(--green-light);color:var(--green-mid);
+  }
+  .menu-card-badge.spicy{background:#FEE8E8;color:#C0392B;}
+  .menu-card-badge.veg{background:#E8F5EE;color:#1A6B3A;}
+  .menu-card h3{
+    font-family:'Playfair Display',serif;
+    font-size:1.15rem;color:var(--green-deep);margin-bottom:6px;
+  }
+  .menu-card p{font-size:0.85rem;color:var(--text-light);flex:1;line-height:1.6;}
+  .menu-card-footer{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--border);
+  }
+  .menu-price{
+    font-family:'Playfair Display',serif;
+    font-size:1.2rem;font-weight:700;color:var(--green-deep);
+  }
+  .menu-price span{font-size:0.75rem;font-weight:400;color:var(--text-light);}
+  .add-btn{
+    background:var(--green-deep);color:white;border:none;
+    padding:8px 18px;border-radius:50px;font-size:0.8rem;
+    font-weight:600;cursor:pointer;transition:all 0.2s;
+  }
+  .add-btn:hover{background:var(--green-mid);}
+
+  /* ── ORDER FORM ─────────────────────────────────────── */
+  #order{background:var(--green-pale);}
+  .order-container{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+    align-items:start;max-width:1100px;margin:0 auto;
+  }
+  .order-info .section-sub{margin-bottom:28px;}
+  .order-perks{display:flex;flex-direction:column;gap:14px;margin-top:24px;}
+  .perk{display:flex;align-items:center;gap:14px;}
+  .perk-icon{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--green-light);color:var(--green-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;flex-shrink:0;
+  }
+  .perk-text strong{display:block;font-size:0.9rem;color:var(--green-deep);}
+  .perk-text span{font-size:0.8rem;color:var(--text-light);}
+
+  .order-form{
+    background:white;border-radius:var(--radius);
+    padding:36px;box-shadow:var(--shadow-lg);
+  }
+  .order-form h3{
+    font-family:'Playfair Display',serif;
+    font-size:1.5rem;color:var(--green-deep);margin-bottom:24px;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+  .form-group label{
+    font-size:0.8rem;font-weight:600;color:var(--text-mid);
+    letter-spacing:0.3px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea{
+    padding:12px 16px;border:2px solid var(--border);
+    border-radius:var(--radius-sm);font-size:0.9rem;
+    font-family:'Inter',sans-serif;color:var(--text-dark);
+    background:white;transition:border-color 0.2s;outline:none;
+    width:100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus{border-color:var(--green-bright);}
+  .form-group textarea{resize:vertical;min-height:90px;}
+  .submit-btn{
+    width:100%;padding:15px;background:var(--green-deep);
+    color:white;border:none;border-radius:50px;
+    font-size:1rem;font-weight:700;cursor:pointer;
+    transition:all 0.25s;margin-top:8px;
+    box-shadow:0 4px 20px rgba(10,74,42,0.3);
+  }
+  .submit-btn:hover{background:var(--green-mid);transform:translateY(-2px);}
+  .form-note{
+    text-align:center;font-size:0.75rem;color:var(--text-light);
+    margin-top:12px;
+  }
+
+  /* success message */
+  .success-msg{
+    display:none;text-align:center;padding:30px;
+  }
+  .success-msg .checkmark{font-size:3rem;margin-bottom:12px;}
+  .success-msg h4{
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem;color:var(--green-deep);margin-bottom:8px;
+  }
+  .success-msg p{color:var(--text-light);font-size:0.9rem;}
+
+  /* ── CONTACT ────────────────────────────────────────── */
+  #contact{background:white;}
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+    max-width:1100px;margin:0 auto;
+  }
+  .contact-cards{display:flex;flex-direction:column;gap:16px;margin-top:32px;}
+  .contact-card{
+    display:flex;align-items:flex-start;gap:16px;
+    background:var(--green-pale);border-radius:var(--radius);
+    padding:20px;border:1px solid var(--border);
+  }
+  .contact-icon{
+    width:46px;height:46px;border-radius:12px;
+    background:var(--green-deep);color:white;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;flex-shrink:0;
+  }
+  .contact-card-text strong{
+    display:block;font-size:0.9rem;color:var(--green-deep);
+    font-weight:600;margin-bottom:4px;
+  }
+  .contact-card-text span{font-size:0.85rem;color:var(--text-light);line-height:1.6;}
+  .contact-card-text a{color:var(--green-bright);text-decoration:none;}
+  .contact-card-text a:hover{text-decoration:underline;}
+
+  /* MAP */
+  .map-container{
+    border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow-lg);height:400px;
+    background:var(--green-light);position:relative;
+  }
+  .map-placeholder{
+    width:100%;height:100%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#E8F5EE 0%,#C8E0CE 100%);
+    gap:12px;
+  }
+  .map-pin{font-size:3.5rem;animation:bounce 2s infinite;}
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+  .map-placeholder h4{
+    font-family:'Playfair Display',serif;
+    font-size:1.2rem;color:var(--green-deep);
+  }
+  .map-placeholder p{font-size:0.85rem;color:var(--text-light);text-align:center;max-width:240px;}
+  .map-open-btn{
+    background:var(--green-deep);color:white;
+    padding:10px 24px;border-radius:50px;font-size:0.85rem;
+    font-weight:600;text-decoration:none;margin-top:8px;
+    transition:all 0.2s;display:inline-block;
+  }
+  .map-open-btn:hover{background:var(--green-mid);}
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  footer{
+    background:var(--green-deep);color:white;
+    padding:50px 5% 30px;
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:2fr 1fr 1fr;
+    gap:40px;margin-bottom:40px;
+  }
+  .footer-brand .nav-logo{margin-bottom:14px;font-size:1.5rem;}
+  .footer-brand .nav-logo img {
+    height: auto;            /* Let the footer logo keep its natural size */
+    width: 50px;             /* Optional: set a nice small size for footer */
+    max-width: 100%;
+    border-radius: 6px;
+  }
+  .footer-brand p{color:rgba(255,255,255,0.6);font-size:0.875rem;line-height:1.7;max-width:280px;}
+  .footer-col h4{
+    font-size:0.8rem;font-weight:700;letter-spacing:1.5px;
+    text-transform:uppercase;color:var(--gold);margin-bottom:16px;
+  }
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .footer-col ul li a{
+    color:rgba(255,255,255,0.65);text-decoration:none;
+    font-size:0.875rem;transition:color 0.2s;
+  }
+  .footer-col ul li a:hover{color:white;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:24px;text-align:center;
+    color:rgba(255,255,255,0.4);font-size:0.8rem;
+  }
+  .footer-bottom span{color:var(--gold);}
+
+  /* ── TOAST ──────────────────────────────────────────── */
+  .toast{
+    position:fixed;bottom:30px;right:30px;z-index:9999;
+    background:var(--green-deep);color:white;
+    padding:14px 22px;border-radius:var(--radius);
+    font-size:0.875rem;font-weight:500;
+    box-shadow:var(--shadow-lg);
+    transform:translateY(100px);opacity:0;
+    transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    display:flex;align-items:center;gap:10px;
+  }
+  .toast.show{transform:translateY(0);opacity:1;}
+
+  /* ── RESPONSIVE ─────────────────────────────────────── */
+  @media(max-width:900px){
+    .nav-links,.nav-order-btn{display:none;}
+    .nav-hamburger{display:flex;}
+    .order-container,.contact-grid,.footer-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .map-container{height:300px;}
+    section{padding:60px 5%;}
+  }
+  @media(max-width:600px){
+    .form-row{grid-template-columns:1fr;}
+    .stat-item{padding:14px 20px;}
+    .order-form{padding:24px;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero-ctas{flex-direction:column;align-items:center;}
+    .btn-primary,.btn-outline{width:100%;max-width:280px;text-align:center;}
+  }
+
+  /* ══════════════════════════════════════════════════════
+     ORDER REVIEW MODAL
+  ══════════════════════════════════════════════════════ */
+  .modal-overlay{
+    display:none;                       /* Hidden until form submits */
+    position:fixed;
+    inset:0;                            /* Cover full viewport */
+    background:rgba(5,30,14,0.75);      /* Dark green tinted backdrop */
+    backdrop-filter:blur(6px);
+    z-index:10000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+
+  .review-card{
+    background:white;
+    border-radius:20px;
+    width:100%;
+    max-width:520px;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 24px 80px rgba(0,0,0,0.4);
+    animation:slideUp 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes slideUp{
+    from{transform:translateY(60px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+  }
+
+  /* Card top green header */
+  .rc-header{
+    background:var(--green-deep);
+    border-radius:20px 20px 0 0;
+    padding:22px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .rc-header h3{
+    font-family:'Playfair Display',serif;
+    color:white;font-size:1.25rem;
+  }
+  .rc-badge{
+    background:var(--gold);
+    color:var(--green-deep);
+    padding:4px 14px;border-radius:50px;
+    font-size:0.75rem;font-weight:700;
+    letter-spacing:0.5px;
+  }
+
+  /* Card body */
+  .rc-body{padding:24px 28px;}
+
+  /* Order ID + time row */
+  .rc-meta{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--green-pale);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:20px;
+  }
+  .rc-meta-id{font-size:0.85rem;font-weight:700;color:var(--green-deep);}
+  .rc-meta-time{font-size:0.8rem;color:var(--text-light);}
+
+  /* Each detail row */
+  .rc-row{
+    display:flex;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    align-items:flex-start;
+  }
+  .rc-row:last-of-type{border-bottom:none;}
+  .rc-icon{
+    width:34px;height:34px;
+    border-radius:8px;
+    background:var(--green-light);
+    color:var(--green-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;flex-shrink:0;
+  }
+  .rc-label{
+    font-size:0.72rem;font-weight:700;
+    color:var(--text-light);letter-spacing:0.5px;
+    text-transform:uppercase;margin-bottom:2px;
+  }
+  .rc-value{
+    font-size:0.92rem;color:var(--text-dark);
+    font-weight:500;line-height:1.5;
+    white-space:pre-wrap;         /* preserves line breaks in order items */
+  }
+  .rc-value.highlight{
+    color:var(--green-deep);font-weight:700;
+  }
+
+  /* Items box */
+  .rc-items-box{
+    background:var(--green-pale);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 16px;
+    margin:4px 0;
+    white-space:pre-wrap;
+    font-size:0.9rem;
+    color:var(--text-dark);
+    line-height:1.7;
+  }
+
+  /* Action buttons row */
+  .rc-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    padding:20px 28px;
+    border-top:1px solid var(--border);
+  }
+  .rc-cancel-btn{
+    padding:13px;border-radius:50px;
+    border:2px solid var(--border);
+    background:white;color:var(--text-mid);
+    font-weight:600;font-size:0.9rem;
+    cursor:pointer;transition:all 0.2s;
+  }
+  .rc-cancel-btn:hover{
+    border-color:var(--green-deep);color:var(--green-deep);
+  }
+  .rc-confirm-btn{
+    padding:13px;border-radius:50px;
+    border:none;
+    background:var(--green-deep);color:white;
+    font-weight:700;font-size:0.9rem;
+    cursor:pointer;transition:all 0.2s;
+    box-shadow:0 4px 16px rgba(10,74,42,0.3);
+  }
+  .rc-confirm-btn:hover{background:var(--green-mid);}
+  .rc-confirm-btn:disabled{
+    background:#aaa;cursor:not-allowed;
+    box-shadow:none;
+  }
+
+  /* Warning note */
+  .rc-note{
+    text-align:center;
+    font-size:0.75rem;color:var(--text-light);
+    padding:0 28px 16px;
+  }
+
+  @media(max-width:500px){
+    .rc-actions{grid-template-columns:1fr;}
+    .rc-header{padding:18px 20px;}
+    .rc-body{padding:18px 20px;}
+    .rc-actions{padding:16px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="images/logo_2.jpeg" alt="DastarKhuwan logo">
+    <span style="font-weight: 700; font-size: 1.4rem;">DastarKhuwan</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#order" class="nav-order-btn">Order Now</a>
+  <div class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#order" onclick="toggleMenu()">Place an Order</a>
+  <a href="#contact" onclick="toggleMenu()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern">☙</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. 2008 · Lahore, Pakistan</div>
+    <h1>Where Every Meal<br/>is a <em>Celebration</em></h1>
+    <p class="hero-tagline">Authentic desi flavours, slow-cooked with love and tradition</p>
+    <p class="hero-urdu">دسترخوان — خوش آمدید</p>
+    <div class="hero-ctas">
+      <a href="#order" class="btn-primary">Order Online</a>
+      <a href="#menu" class="btn-outline">View Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">15+</div>
+    <div class="stat-label">Years of Taste</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">80+</div>
+    <div class="stat-label">Menu Items</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5,000+</div>
+    <div class="stat-label">Happy Customers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">30 min</div>
+    <div class="stat-label">Avg. Delivery</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div class="section-eyebrow">Our Menu</div>
+    <h2 class="section-title">Crafted with Desi Soul</h2>
+    <p class="section-sub">Every dish prepared fresh daily using traditional recipes passed down through generations.</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="filterMenu('all',this)">All Items</button>
+    <button class="tab-btn" onclick="filterMenu('karahi',this)">Karahi & BBQ</button>
+    <button class="tab-btn" onclick="filterMenu('rice',this)">Biryani & Rice</button>
+    <button class="tab-btn" onclick="filterMenu('bread',this)">Bread & Sides</button>
+    <button class="tab-btn" onclick="filterMenu('drinks',this)">Drinks & Desserts</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-card show" data-cat="karahi">
+      <div class="menu-card-img"><img src="images/mutton_karahi.jpg" alt="Mutton Karahi"></div>
+      <div class="menu-card-body">
+        <span class="menu-card-badge spicy">🌶 Spicy</span>
+        <h3>Mutton Karahi</h3>
+        <p>Tender mutton slow-cooked in a cast iron wok with tomatoes, green chillies, fresh ginger and house spice blend.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rs. 1,850 <span>/ half kg</span></div>
+          <button class="add-btn" onclick="addToOrder('Mutton Karahi')">Add +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card show" data-cat="karahi">
+      <div class="menu-card-img"><img src="images/chicken_tikka_bbq.jpg" alt="Chicken Tikka BBQ"></div>
+      <div class="menu-card-body">
+        <span class="menu-card-badge">Popular</span>
+        <h3>Chicken Tikka BBQ</h3>
+        <p>Marinated overnight in yoghurt, lemon and spices. Charcoal grilled to perfection. Served with raita and naan.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rs. 1,200 <span>/ full</span></div>
+          <button class="add-btn" onclick="addToOrder('Chicken Tikka BBQ')">Add +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card show" data-cat="karahi">
+      <div class="menu-card-img"><img src="images/beef_nihari.jpg" alt="Beef Nihari"></div>
+      <div class="menu-card-body">
+        <span class="menu-card-badge spicy">🌶 Spicy</span>
+        <h3>Beef Nihari</h3>
+        <p>Slow-cooked overnight shank in rich bone broth with whole spices. A Lahori breakfast classic, served with khamiri roti.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rs. 750 <span>/ plate</span></div>
+          <button class="add-btn" onclick="addToOrder('Beef Nihari')">Add +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card show" data-cat="rice">
+      <div class="menu-card-img"><img src="images/sindhi_chicken_biryani.jpg" alt="Sindhi Chicken Biryani"></div>
+      <div class="menu-card-body">
+        <span class="menu-card-badge">Chef's Special</span>
+        <h3>Sindhi Chicken Biryani</h3>
+        <p>Fragrant basmati rice layered with spiced chicken, fried onions, fresh mint and saffron. Sealed and dum-cooked.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rs. 650 <span>/ plate</span></div>
+          <button class="add-btn" onclick="addToOrder('Sindhi Mutton Biryani')">Add +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card show" data-cat="rice">
+      <div class="menu-card-img"><img src="images/veg_rice.jpg" alt="Vegetable Pulao"></div>
+      <div class="menu-card-body">
+        <span class="menu-card-badge veg">🌿 Veg</span>
+        <h3>Vegetable Pulao</h3>
+        <p>Light and aromatic basmati rice cooked with seasonal vegetables, cumin, cardamom and whole spices.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rs. 350 <span>/ plate</span></div>
+          <button class="add-btn" onclick="addToOrder('Vegetable Pulao')">Add +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card show" data-cat="bread">
+      <div class="menu-card-img"><img src="images/naan_basket.jpg" alt="Tandoori Naan Basket"></div>
+      <div class="menu-card-body">
+        <span class="menu-card-badge">Fresh Baked</span>
+        <h3>Tandoori Naan Basket</h3>
+        <p>A basket of freshly baked naans straight from the clay tandoor. Includes plain, garlic butter and sesame naan.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rs. 180 <span>/ basket (4 pcs)</span></div>
+          <button class="add-btn" onclick="addToOrder('Tandoori Naan Basket')">Add +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card show" data-cat="bread">
+      <div class="menu-card-img"><img src="images/daal_makhani.jpg" alt="Daal Makhani"></div>
+      <div class="menu-card-body">
+        <span class="menu-card-badge veg">🌿 Veg</span>
+        <h3>Daal Makhani</h3>
+        <p>Black lentils slow-simmered overnight with butter, cream and aromatic spices. A beloved Pakistani classic.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rs. 320 <span>/ bowl</span></div>
+          <button class="add-btn" onclick="addToOrder('Daal Makhani')">Add +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card show" data-cat="drinks">
+      <div class="menu-card-img"><img src="images/fresh_lassi.jpg" alt="Chicken Tikka BBQ"></div>
+      <div class="menu-card-body">
+        <span class="menu-card-badge">Refreshing</span>
+        <h3>Fresh Lassi</h3>
+        <p>Thick handmade yoghurt churned with sugar and crushed ice. Available in sweet, salty and mango flavours.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rs. 180 <span>/ large glass</span></div>
+          <button class="add-btn" onclick="addToOrder('Fresh Lassi')">Add +</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card show" data-cat="drinks">
+      <div class="menu-card-img"><img src="images/kheer.jpg" alt="Shahi Kheer"></div>
+      <div class="menu-card-body">
+        <span class="menu-card-badge">Dessert</span>
+        <h3>Shahi Kheer</h3>
+        <p>Royal rice pudding slow-cooked in full-cream milk with sugar, cardamom, rose water and topped with pistachios.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">Rs. 220 <span>/ bowl</span></div>
+          <button class="add-btn" onclick="addToOrder('Shahi Kheer')">Add +</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="order-container">
+    <div class="order-info">
+      <div class="section-eyebrow">Online Ordering</div>
+      <h2 class="section-title">Order Fresh, Delivered Hot</h2>
+      <p class="section-sub">Place your order online and we'll have it at your door within 30–45 minutes. Fresh, hot and full of flavour.</p>
+      <div class="order-perks">
+        <div class="perk">
+          <div class="perk-icon">🚴</div>
+          <div class="perk-text">
+            <strong>Free Delivery</strong>
+            <span>On orders above Rs. 1,000 within 5 km</span>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">⏱️</div>
+          <div class="perk-text">
+            <strong>30–45 Minute Delivery</strong>
+            <span>We cook fresh — no reheated food ever</span>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">💳</div>
+          <div class="perk-text">
+            <strong>Cash & JazzCash / EasyPaisa</strong>
+            <span>Pay on delivery or digital wallet</span>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">📞</div>
+          <div class="perk-text">
+            <strong>Call to Confirm</strong>
+            <span>We'll call within 5 minutes to confirm your order</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-form" id="orderFormContainer">
+      <h3>Place Your Order</h3>
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input name="cust_name" type="text" placeholder="Muhammad Ali" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input name="cust_phone" type="tel" placeholder="03XX-XXXXXXX" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <input name="address" type="text" placeholder="Street, Area, City" required/>
+        </div>
+        <div class="form-group">
+          <label>Select Category</label>
+          <select name="category">
+            <option value="">-- Choose a category --</option>
+            <option>Karahi & BBQ</option>
+            <option>Biryani & Rice</option>
+            <option>Bread & Sides</option>
+            <option>Drinks & Desserts</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Order *</label>
+          <textarea id="orderItems" name="items" placeholder="e.g. 1x Mutton Karahi, 2x Naan, 1x Lassi..." required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select name="payment">
+              <option>Cash on Delivery</option>
+              <option>JazzCash</option>
+              <option>EasyPaisa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Order Time</label>
+            <select name="timing">
+              <option>ASAP (30–45 min)</option>
+              <option>Schedule for Later</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Instructions</label>
+          <textarea name="notes" placeholder="Extra spicy, less oil, no onions..." style="min-height:70px;"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">🛵  Review My Order</button>
+        <p class="form-note">You will review your order before it is sent • Min. order Rs. 500</p>
+      </form>
+
+      <!-- ── SUCCESS CARD (shown after confirmed order) ── -->
+      <div class="success-msg" id="successMsg">
+        <div class="checkmark">🎉</div>
+        <h4>Order Confirmed!</h4>
+        <p>Shukriya <strong id="sc-name"></strong>! Your order <strong id="sc-id"></strong> has been placed successfully.</p>
+        <p style="margin-top:10px;">Estimated delivery: <strong id="sc-eta"></strong></p>
+        <p style="margin-top:8px;font-size:0.8rem;color:var(--text-light);">We will call you shortly to confirm. Jazak Allah Khair!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-eyebrow">Find Us</div>
+      <h2 class="section-title">Come Visit Us</h2>
+      <p class="section-sub">Dine in with the family or order from the comfort of your home. We're open 7 days a week.</p>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div class="contact-card-text">
+            <strong>Address</strong>
+            <span>House No. 116, Block D<br/>Old Satellite Town, Sargodha, Punjab 401000</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div class="contact-card-text">
+            <strong>WhatsApp</strong>
+            <span>
+              <a href="https://wa.me/923324148892">+92 332 4148892</a>
+            </span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-card-text">
+            <strong>Opening Hours</strong>
+            <span>
+              Mon – Thu: 11:00 AM – 11:00 PM<br/>
+              Fri – Sun: 11:00 AM – 12:00 AM (Midnight)
+            </span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-card-text">
+            <strong>Email</strong>
+            <span><a href="mailto:hello@DastarKhuwan.pk">umairmajeed719@gmail.com</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="map-container">
+        <div class="map-placeholder">
+          <div class="map-pin">📍</div>
+          <h4>DastarKhuwan Restaurant</h4>
+          <p>House # 116,Block D<br/>Old Satellite Town, Sargodha</p>
+          <a href="https://www.google.com/maps/place/116+D+Block,+Satellite+Town,+Sargodha"
+             target="_blank" rel="noopener" class="map-open-btn">
+            Open in Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo"><span>☙</span> DastarKhuwan</div>
+      <p>Serving authentic Pakistani cuisine with love and tradition since 2008. Every meal is crafted to bring families together around the DastarKhuwan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#order">Order Online</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#home">Back to Top</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <ul>
+        <li><a href="#">Mon–Thu: 11am–11pm</a></li>
+        <li><a href="#">Fri–Sun: 11am–12am</a></li>
+        <li><a href="#">Delivery: All hours</a></li>
+        <li><a href="#">Dine-In Available</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 DastarKhuwan Restaurant, Lahore. Made with <span>♥</span> in Pakistan.
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════
+     ORDER REVIEW MODAL
+     Shown after customer fills form — before email is sent
+════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="orderModal">
+  <div class="review-card">
+
+    <!-- Header -->
+    <div class="rc-header">
+      <h3>📋 Review Your Order</h3>
+      <span class="rc-badge">PENDING</span>
+    </div>
+
+    <!-- Body -->
+    <div class="rc-body">
+
+      <!-- Order ID + Time -->
+      <div class="rc-meta">
+        <span class="rc-meta-id">Order # <span id="rc-id">—</span></span>
+        <span class="rc-meta-time">🕐 <span id="rc-time">—</span></span>
+      </div>
+
+      <!-- Customer Name -->
+      <div class="rc-row">
+        <div class="rc-icon">👤</div>
+        <div>
+          <div class="rc-label">Customer Name</div>
+          <div class="rc-value highlight" id="rc-name">—</div>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="rc-row">
+        <div class="rc-icon">📞</div>
+        <div>
+          <div class="rc-label">Phone Number</div>
+          <div class="rc-value" id="rc-phone">—</div>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="rc-row">
+        <div class="rc-icon">📍</div>
+        <div>
+          <div class="rc-label">Delivery Address</div>
+          <div class="rc-value" id="rc-address">—</div>
+        </div>
+      </div>
+
+      <!-- Order Items -->
+      <div class="rc-row">
+        <div class="rc-icon">🍽️</div>
+        <div style="width:100%">
+          <div class="rc-label">Your Order</div>
+          <div class="rc-items-box" id="rc-items">—</div>
+        </div>
+      </div>
+
+      <!-- Payment + Timing side by side -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+        <div class="rc-row">
+          <div class="rc-icon">💳</div>
+          <div>
+            <div class="rc-label">Payment</div>
+            <div class="rc-value" id="rc-payment">—</div>
+          </div>
+        </div>
+        <div class="rc-row">
+          <div class="rc-icon">⏱️</div>
+          <div>
+            <div class="rc-label">Delivery Time</div>
+            <div class="rc-value" id="rc-timing">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Notes -->
+      <div class="rc-row">
+        <div class="rc-icon">📝</div>
+        <div>
+          <div class="rc-label">Special Instructions</div>
+          <div class="rc-value" id="rc-notes">—</div>
+        </div>
+      </div>
+
+    </div><!-- /rc-body -->
+
+    <!-- Warning note -->
+    <p class="rc-note">
+      ⚠️ Please check everything carefully before confirming.
+      Once sent, we will call you to process the order.
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="rc-actions">
+      <button class="rc-cancel-btn" onclick="cancelOrder()">
+        ✏️ &nbsp;Edit Order
+      </button>
+      <button class="rc-confirm-btn" id="confirmBtn" onclick="confirmOrder()">
+        ✅ &nbsp;Confirm & Send
+      </button>
+    </div>
+
+  </div><!-- /review-card -->
+</div><!-- /modal-overlay -->
+
+<!-- TOAST -->
+<div class="toast" id="toast">🛒 Added to your order!</div>
+
+<script>
+// ── Mobile menu ─────────────────────────────────────────────────
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+document.addEventListener('click', e=>{
+  const menu = document.getElementById('mobileMenu');
+  const btn  = document.querySelector('.nav-hamburger');
+  if(!menu.contains(e.target) && !btn.contains(e.target)){
+    menu.classList.remove('open');
+  }
+});
+
+// ── Menu filter ─────────────────────────────────────────────────
+function filterMenu(cat, btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-card').forEach(card=>{
+    const show = cat==='all' || card.dataset.cat===cat;
+    card.classList.toggle('show', show);
+  });
+}
+
+// ── Add to order (pre-fill textarea) ───────────────────────────
+function addToOrder(item){
+  const ta = document.getElementById('orderItems');
+  const cur = ta.value.trim();
+  ta.value = cur ? cur + '\n1x ' + item : '1x ' + item;
+  showToast('🛒 ' + item + ' added!');
+  // smooth scroll to order section on mobile
+  if(window.innerWidth < 768){
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  }
+}
+
+// ── Toast ───────────────────────────────────────────────────────
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ════════════════════════════════════════════════════════
+//  ORDER SYSTEM — Review Card + EmailJS
+// ════════════════════════════════════════════════════════
+
+// ── STEP 1: Customer clicks "Place My Order"
+//    → Collect form data → Show Review Card (do NOT send yet)
+function submitOrder(e){
+  e.preventDefault();
+
+  // Collect all form field values
+  const form     = document.getElementById('orderForm');
+  const inputs   = form.querySelectorAll('input, select, textarea');
+
+  const name     = inputs[0].value.trim();
+  const phone    = inputs[1].value.trim();
+  const address  = inputs[2].value.trim();
+  const category = inputs[3].value  || 'Not specified';
+  const items    = inputs[4].value.trim();
+  const payment  = inputs[5].value;
+  const timing   = inputs[6].value;
+  const notes    = inputs[7].value.trim() || 'None';
+
+  // Generate a unique order ID  e.g. DK-20260816-4821
+  const now      = new Date();
+  const dateStr  = now.getFullYear().toString()
+                 + String(now.getMonth()+1).padStart(2,'0')
+                 + String(now.getDate()).padStart(2,'0');
+  const orderId  = 'DK-' + dateStr + '-' + Math.floor(1000+Math.random()*9000);
+  const timeStr  = now.toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit'});
+
+  // Store on window so confirm step can access them
+  window._orderData = { orderId, name, phone, address,
+                        category, items, payment, timing,
+                        notes, timeStr };
+
+  // Populate the review card fields
+  document.getElementById('rc-id').textContent      = orderId;
+  document.getElementById('rc-time').textContent    = timeStr;
+  document.getElementById('rc-name').textContent    = name;
+  document.getElementById('rc-phone').textContent   = phone;
+  document.getElementById('rc-address').textContent = address;
+  document.getElementById('rc-items').textContent   = items;
+  document.getElementById('rc-payment').textContent = payment;
+  document.getElementById('rc-timing').textContent  = timing;
+  document.getElementById('rc-notes').textContent   = notes;
+
+  // Show the modal overlay
+  document.getElementById('orderModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden'; // prevent background scroll
+}
+
+// ── STEP 2a: Customer clicks "Cancel — Edit Order"
+function cancelOrder(){
+  document.getElementById('orderModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// ── STEP 2b: Customer clicks "Confirm & Send Order"
+//    → Send email via EmailJS → Show success screen
+function confirmOrder(){
+  const d = window._orderData;
+
+  // Disable confirm button to prevent double-click
+  const btn = document.getElementById('confirmBtn');
+  btn.disabled  = true;
+  btn.textContent = '⏳  Sending...';
+
+  // ── EmailJS send ──────────────────────────────────────
+  // Replace the three YOUR_* values with your real EmailJS IDs
+  // (see the setup guide below the code)
+  emailjs.send(
+    'YOUR_SERVICE_ID',    // ← paste your EmailJS Service ID here
+    'YOUR_TEMPLATE_ID',   // ← paste your EmailJS Template ID here
+    {
+      order_id   : d.orderId,
+      order_time : d.timeStr,
+      cust_name  : d.name,
+      cust_phone : d.phone,
+      address    : d.address,
+      items      : d.items,
+      category   : d.category,
+      payment    : d.payment,
+      timing     : d.timing,
+      notes      : d.notes,
+      to_email   : 'umairmajeed719@gmail.com'
+    }
+  ).then(function(){
+    // ── Success ──────────────────────────────────────────
+    document.getElementById('orderModal').style.display = 'none';
+    document.body.style.overflow = '';
+    document.getElementById('orderForm').style.display  = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+
+    // Fill the success card with order details
+    document.getElementById('sc-id').textContent   = d.orderId;
+    document.getElementById('sc-name').textContent = d.name;
+    document.getElementById('sc-eta').textContent  = d.timing === 'ASAP (30–45 min)'
+                                                     ? '30–45 minutes' : 'Scheduled';
+    showToast('✅ Order confirmed & sent!');
+
+  }, function(err){
+    // ── Error ─────────────────────────────────────────────
+    btn.disabled    = false;
+    btn.textContent = '✅  Confirm & Send Order';
+    alert('Could not send order right now. Please call us directly:\n+92 332 4148892');
+    console.error('EmailJS error:', err);
+  });
+}
+
+// ── Smooth active nav highlight on scroll ───────────────────────
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{
+    if(window.scrollY >= s.offsetTop - 80) cur = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.style.color = a.getAttribute('href')==='#'+cur
+      ? 'var(--gold)' : 'rgba(255,255,255,0.85)';
+  });
+});
+</script>
+
+<!-- EmailJS SDK — loads the email sending library -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // Replace YOUR_PUBLIC_KEY with the Public Key from
+  // emailjs.com → Account → General → Public Key
+  emailjs.init('YOUR_PUBLIC_KEY');
+</script>
+</body>
+</html>

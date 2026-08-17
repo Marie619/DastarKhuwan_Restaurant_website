@@ -1,0 +1,3 @@
+service_id: service_5sskleb
+template_id: template_4ip9t1b
+public_key: jpZp99LN8sIS4zoU5
